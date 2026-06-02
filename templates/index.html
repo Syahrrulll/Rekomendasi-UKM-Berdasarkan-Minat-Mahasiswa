@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+
+{% block title %}Beranda | Rekomendasi UKM{% endblock %}
+
+{% block content %}
+<div class="hero-section text-center">
+    <h1 class="gradient-text mb-2">Temukan UKM Impianmu!</h1>
+    <p class="subtitle mb-4">Ceritakan minat, bakat, dan hobimu. AI kami akan merekomendasikan Unit Kegiatan Mahasiswa yang paling cocok untukmu.</p>
+    
+    <div class="card glass-effect form-card mx-auto">
+        {% if error %}
+        <div class="alert alert-error">
+            {{ error }}
+        </div>
+        {% endif %}
+        
+        <form action="{{ url_for('main.recommend') }}" method="POST" id="recommendation-form">
+            <div class="form-group">
+                <label for="interest_text">Deskripsikan Minat Anda:</label>
+                <textarea 
+                    name="interest_text" 
+                    id="interest_text" 
+                    rows="5" 
+                    placeholder="Contoh: Saya sangat suka ngoding, bikin website, dan belajar teknologi baru. Selain itu saya suka main basket..."
+                    required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block btn-lg" id="submit-btn">
+                <span>Analisis Minat (AI)</span>
+                <div class="loader" id="btn-loader" style="display: none;"></div>
+            </button>
+        </form>
+    </div>
+</div>
+{% endblock %}

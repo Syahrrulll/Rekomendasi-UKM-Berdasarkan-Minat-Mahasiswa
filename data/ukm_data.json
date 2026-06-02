@@ -1,0 +1,92 @@
+[
+  {
+    "id": 1,
+    "ukm_name": "UKM Programming",
+    "category": "Sains & Teknologi",
+    "description": "Wadah pengembangan minat bakat mahasiswa di bidang pembuatan software, web development, dan mobile apps."
+  },
+  {
+    "id": 2,
+    "ukm_name": "UKM Robotik",
+    "category": "Sains & Teknologi",
+    "description": "Mempelajari dan mengembangkan teknologi robotika, IoT, dan sistem tertanam (embedded systems)."
+  },
+  {
+    "id": 3,
+    "ukm_name": "Data Science Club",
+    "category": "Sains & Teknologi",
+    "description": "Fokus pada analisis data, machine learning, artificial intelligence, dan big data."
+  },
+  {
+    "id": 4,
+    "ukm_name": "Klub Astronomi",
+    "category": "Sains & Teknologi",
+    "description": "Mengamati benda langit, mempelajari ilmu astrofisika, dan mengadakan observasi bintang bersama."
+  },
+  {
+    "id": 5,
+    "ukm_name": "Paduan Suara Mahasiswa",
+    "category": "Seni & Budaya",
+    "description": "Menyalurkan bakat bernyanyi, paduan suara, olah vokal, dan sering mengikuti kompetisi paduan suara nasional."
+  },
+  {
+    "id": 6,
+    "ukm_name": "Teater Kampus",
+    "category": "Seni & Budaya",
+    "description": "Seni peran, pementasan drama, monolog, puisi, dan produksi teater."
+  },
+  {
+    "id": 7,
+    "ukm_name": "Klub Fotografi",
+    "category": "Seni & Budaya",
+    "description": "Teknik fotografi, editing foto, videografi, pameran foto, dan hunting foto bersama."
+  },
+  {
+    "id": 8,
+    "ukm_name": "Tari Tradisional",
+    "category": "Seni & Budaya",
+    "description": "Melestarikan budaya bangsa melalui seni tari tradisional daerah dari seluruh nusantara."
+  },
+  {
+    "id": 9,
+    "ukm_name": "UKM Basket",
+    "category": "Olahraga",
+    "description": "Latihan bola basket, fisik, strategi permainan, dan kompetisi bola basket antar mahasiswa."
+  },
+  {
+    "id": 10,
+    "ukm_name": "UKM Badminton",
+    "category": "Olahraga",
+    "description": "Bulu tangkis, latihan rutin, turnamen internal, dan pengembangan skill raket."
+  },
+  {
+    "id": 11,
+    "ukm_name": "UKM Futsal",
+    "category": "Olahraga",
+    "description": "Olahraga sepak bola dalam ruangan, taktik futsal, turnamen futsal mahasiswa."
+  },
+  {
+    "id": 12,
+    "ukm_name": "E-Sport Campus",
+    "category": "Olahraga",
+    "description": "Bermain game kompetitif, turnamen e-sport, Mobile Legends, PUBG, Valorant, Dota 2."
+  },
+  {
+    "id": 13,
+    "ukm_name": "KSR PMI",
+    "category": "Sosial & Keagamaan",
+    "description": "Korps Sukarela Palang Merah Indonesia. Pertolongan pertama, donor darah, dan relawan bencana."
+  },
+  {
+    "id": 14,
+    "ukm_name": "Lembaga Dakwah Kampus (Rohis)",
+    "category": "Sosial & Keagamaan",
+    "description": "Kajian agama Islam, pengembangan karakter muslim, mentoring, dan kegiatan sosial keagamaan."
+  },
+  {
+    "id": 15,
+    "ukm_name": "Volunteer Corps",
+    "category": "Sosial & Keagamaan",
+    "description": "Kegiatan relawan, bakti sosial, mengajar anak jalanan, pelestarian lingkungan, peduli sosial."
+  }
+]

@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+
+{% block title %}Katalog UKM{% endblock %}
+
+{% block content %}
+<div class="catalog-section">
+    <h2 class="text-center mb-4 gradient-text">Katalog Lengkap UKM</h2>
+    
+    <div class="grid grid-3">
+        {% for ukm in ukms %}
+        <div class="card glass-effect ukm-card">
+            <h3 class="ukm-title">{{ ukm.ukm_name }}</h3>
+            <span class="category-badge {{ ukm.category|replace(' ', '-')|lower }} mb-2 d-inline-block">{{ ukm.category }}</span>
+            <p class="ukm-desc">{{ ukm.description }}</p>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

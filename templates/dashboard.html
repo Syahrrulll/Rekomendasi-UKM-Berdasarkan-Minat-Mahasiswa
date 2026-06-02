@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard Admin{% endblock %}
+
+{% block content %}
+<div class="dashboard-section">
+    <h2 class="text-center mb-4 gradient-text">Dashboard Statistik Rekomendasi</h2>
+    
+    <div class="grid grid-2">
+        <div class="card glass-effect text-center">
+            <h3>Total Akses API</h3>
+            <p class="display-1 gradient-text">152</p>
+            <p>Pencarian minat diproses minggu ini</p>
+        </div>
+        <div class="card glass-effect text-center">
+            <h3>UKM Terpopuler</h3>
+            <p class="display-1 gradient-text">#1</p>
+            <p>Data Science Club</p>
+        </div>
+    </div>
+    
+    <div class="card glass-effect mt-4 text-center">
+        <h3>Fitur dalam pengembangan</h3>
+        <p>Grafik distribusi kategori minat mahasiswa dan log historis akan tampil di sini pada pembaruan berikutnya.</p>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,82 @@
+[
+  {
+    "id": 1,
+    "nama": "Andi Saputra",
+    "angkatan": "2023",
+    "jurusan": "Informatika",
+    "teks_minat": "Saya sangat suka ngoding, belajar bahasa pemrograman baru seperti python dan javascript, dan tertarik bikin website.",
+    "ukm_pilihan_manual": 1
+  },
+  {
+    "id": 2,
+    "nama": "Budi Santoso",
+    "angkatan": "2022",
+    "jurusan": "Sistem Informasi",
+    "teks_minat": "Suka main game komputer, terutama game online bareng teman, sering ikut turnamen game lokal.",
+    "ukm_pilihan_manual": 12
+  },
+  {
+    "id": 3,
+    "nama": "Citra Lestari",
+    "angkatan": "2024",
+    "jurusan": "Sastra Indonesia",
+    "teks_minat": "Hobi saya menari, terutama tarian daerah seperti tari saman dan pendet. Saya ingin melestarikan budaya.",
+    "ukm_pilihan_manual": 8
+  },
+  {
+    "id": 4,
+    "nama": "Dewi Anggraini",
+    "angkatan": "2023",
+    "jurusan": "Ilmu Komunikasi",
+    "teks_minat": "Suka ngambil foto pemandangan pakai kamera dslr, tertarik juga bikin video pendek untuk sosial media.",
+    "ukm_pilihan_manual": 7
+  },
+  {
+    "id": 5,
+    "nama": "Eko Prasetyo",
+    "angkatan": "2022",
+    "jurusan": "Teknik Mesin",
+    "teks_minat": "Suka olahraga yang memacu keringat, rutin main futsal seminggu sekali bareng anak-anak tongkrongan.",
+    "ukm_pilihan_manual": 11
+  },
+  {
+    "id": 6,
+    "nama": "Faisal Ramadhan",
+    "angkatan": "2024",
+    "jurusan": "Manajemen",
+    "teks_minat": "Saya suka sekali main basket dari SMA, posisi saya point guard. Pengen banget masuk tim basket kampus.",
+    "ukm_pilihan_manual": 9
+  },
+  {
+    "id": 7,
+    "nama": "Gita Wirjawan",
+    "angkatan": "2023",
+    "jurusan": "Akuntansi",
+    "teks_minat": "Suka nyanyi lagu-lagu pop dan klasik. Dulu di SMA ikut paduan suara dan pernah lomba.",
+    "ukm_pilihan_manual": 5
+  },
+  {
+    "id": 8,
+    "nama": "Hadi Gunawan",
+    "angkatan": "2022",
+    "jurusan": "Matematika",
+    "teks_minat": "Tertarik banget sama data, machine learning, AI, dan big data. Suka analisis angka-angka.",
+    "ukm_pilihan_manual": 3
+  },
+  {
+    "id": 9,
+    "nama": "Intan Permatasari",
+    "angkatan": "2024",
+    "jurusan": "Keperawatan",
+    "teks_minat": "Saya ingin bisa membantu orang lain, tertarik belajar P3K, medis dasar, dan jadi relawan kesehatan.",
+    "ukm_pilihan_manual": 13
+  },
+  {
+    "id": 10,
+    "nama": "Joko Anwar",
+    "angkatan": "2023",
+    "jurusan": "Hukum",
+    "teks_minat": "Suka berakting, membaca puisi, dan tertarik pada seni pertunjukan panggung atau teater.",
+    "ukm_pilihan_manual": 6
+  }
+]

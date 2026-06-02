@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+{% block title %}Hasil Rekomendasi{% endblock %}
+
+{% block content %}
+<div class="result-section text-center">
+    <h2 class="mb-2">Hasil Analisis AI</h2>
+    <div class="card glass-effect mb-4 input-review">
+        <h4>Minat Anda:</h4>
+        <p>"{{ interest }}"</p>
+    </div>
+
+    <h3 class="mb-3 gradient-text">Top Rekomendasi UKM</h3>
+    
+    {% if recommendations %}
+    <div class="grid grid-3">
+        {% for rec in recommendations %}
+        <div class="card glass-effect result-card" style="animation-delay: {{ loop.index0 * 0.1 }}s">
+            <div class="rank-badge">#{{ loop.index }}</div>
+            <h3 class="ukm-title">{{ rec.ukm_name }}</h3>
+            <span class="category-badge {{ rec.category|replace(' ', '-')|lower }}">{{ rec.category }}</span>
+            
+            <div class="score-container mt-3">
+                <p class="score-label">Kecocokan</p>
+                <div class="progress-bar">
+                    <div class="progress" style="width: {{ rec.similarity_score * 100 }}%"></div>
+                </div>
+                <p class="score-value">{{ (rec.similarity_score * 100)|round(1) }}%</p>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="card glass-effect text-center">
+        <p>Maaf, tidak ada UKM yang cocok dengan deskripsi tersebut. Coba gunakan kata kunci lain.</p>
+    </div>
+    {% endif %}
+
+    <div class="mt-4">
+        <a href="{{ url_for('main.index') }}" class="btn btn-secondary">Coba Lagi</a>
+    </div>
+</div>
+{% endblock %}
