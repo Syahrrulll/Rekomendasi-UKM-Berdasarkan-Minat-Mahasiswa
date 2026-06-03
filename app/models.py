@@ -15,6 +15,7 @@ class UkmProfile(db.Model):
     ukm_name = db.Column(db.String(100), nullable=False)
     category = db.Column(db.String(50), nullable=False)
     description = db.Column(db.Text, nullable=False)
+    nlp_profile = db.Column(db.Text, nullable=True)
     created_at = db.Column(db.DateTime, default=datetime.utcnow)
 
 class RecommendationLog(db.Model):

@@ -1,92 +1,114 @@
 [
-  {
-    "id": 1,
-    "ukm_name": "UKM Programming",
-    "category": "Sains & Teknologi",
-    "description": "Wadah pengembangan minat bakat mahasiswa di bidang pembuatan software, web development, dan mobile apps."
-  },
-  {
-    "id": 2,
-    "ukm_name": "UKM Robotik",
-    "category": "Sains & Teknologi",
-    "description": "Mempelajari dan mengembangkan teknologi robotika, IoT, dan sistem tertanam (embedded systems)."
-  },
-  {
-    "id": 3,
-    "ukm_name": "Data Science Club",
-    "category": "Sains & Teknologi",
-    "description": "Fokus pada analisis data, machine learning, artificial intelligence, dan big data."
-  },
-  {
-    "id": 4,
-    "ukm_name": "Klub Astronomi",
-    "category": "Sains & Teknologi",
-    "description": "Mengamati benda langit, mempelajari ilmu astrofisika, dan mengadakan observasi bintang bersama."
-  },
-  {
-    "id": 5,
-    "ukm_name": "Paduan Suara Mahasiswa",
-    "category": "Seni & Budaya",
-    "description": "Menyalurkan bakat bernyanyi, paduan suara, olah vokal, dan sering mengikuti kompetisi paduan suara nasional."
-  },
-  {
-    "id": 6,
-    "ukm_name": "Teater Kampus",
-    "category": "Seni & Budaya",
-    "description": "Seni peran, pementasan drama, monolog, puisi, dan produksi teater."
-  },
-  {
-    "id": 7,
-    "ukm_name": "Klub Fotografi",
-    "category": "Seni & Budaya",
-    "description": "Teknik fotografi, editing foto, videografi, pameran foto, dan hunting foto bersama."
-  },
-  {
-    "id": 8,
-    "ukm_name": "Tari Tradisional",
-    "category": "Seni & Budaya",
-    "description": "Melestarikan budaya bangsa melalui seni tari tradisional daerah dari seluruh nusantara."
-  },
-  {
-    "id": 9,
-    "ukm_name": "UKM Basket",
-    "category": "Olahraga",
-    "description": "Latihan bola basket, fisik, strategi permainan, dan kompetisi bola basket antar mahasiswa."
-  },
-  {
-    "id": 10,
-    "ukm_name": "UKM Badminton",
-    "category": "Olahraga",
-    "description": "Bulu tangkis, latihan rutin, turnamen internal, dan pengembangan skill raket."
-  },
-  {
-    "id": 11,
-    "ukm_name": "UKM Futsal",
-    "category": "Olahraga",
-    "description": "Olahraga sepak bola dalam ruangan, taktik futsal, turnamen futsal mahasiswa."
-  },
-  {
-    "id": 12,
-    "ukm_name": "E-Sport Campus",
-    "category": "Olahraga",
-    "description": "Bermain game kompetitif, turnamen e-sport, Mobile Legends, PUBG, Valorant, Dota 2."
-  },
-  {
-    "id": 13,
-    "ukm_name": "KSR PMI",
-    "category": "Sosial & Keagamaan",
-    "description": "Korps Sukarela Palang Merah Indonesia. Pertolongan pertama, donor darah, dan relawan bencana."
-  },
-  {
-    "id": 14,
-    "ukm_name": "Lembaga Dakwah Kampus (Rohis)",
-    "category": "Sosial & Keagamaan",
-    "description": "Kajian agama Islam, pengembangan karakter muslim, mentoring, dan kegiatan sosial keagamaan."
-  },
-  {
-    "id": 15,
-    "ukm_name": "Volunteer Corps",
-    "category": "Sosial & Keagamaan",
-    "description": "Kegiatan relawan, bakti sosial, mengajar anak jalanan, pelestarian lingkungan, peduli sosial."
-  }
+    {
+        "id": 1,
+        "ukm_name": "UKM Kewirausahaan",
+        "category": "Kewirausahaan",
+        "description": "Wadah untuk pengembangan minat, bakat, dan pengalaman berorganisasi mahasiswa di bidang UKM Kewirausahaan. Menyelenggarakan berbagai kegiatan yang bermanfaat, membangun relasi, serta meningkatkan soft skill kepemimpinan, kerja sama tim, dan kepribadian yang aktif untuk dunia kerja dan masyarakat.",
+        "nlp_profile": "Jurusan Teknik Sipil Angkatan 24 Praktikum Main game Menambah ilmu Jurusan Ilmu Komputer Angkatan 2023 Membaca Membaca Saya mengikuti UKM untuk mengembangkan soft skill, menambah pengalaman, serta memperluas relasi dan menyalurkan minat. Jurusan Ilmu Kesehatan masyarakat Angkatan 2024 Olahraga Baca buku Selain menambah relasi baru sy suka mengikuti hal hal yg berkaitan dngn seni dan usaha Jurusan Ilmu administrasi negara Angkatan 2025 Main bola Main bola Mengembangkan skil dan minat Jurusan Ilmu komunikasi Angkatan 2023 Tidur,,makann,,jalan2 ke pantai,, belanja Ke perpustakaan baca skripsi Untuk menambah wawasan pengetahuan dan memperbanyak lingkungan pertemanan Jurusan ilmu komputer Angkatan 24 nongkrong sm teman dan bermain game main game agar lebih tau dalam tentang kewirausahaan Jurusan Ilmu komputer Angkatan 2024 Relawan Lebih fokus ke kegiatan sosial yang berdampak langsung ke masyarakat Mencari pengalaman dan ilmu baru Jurusan Pendidikan ekonomi Angkatan 2024 Jalan jalan Belajar Supaya mendapatkan banyak pengalaman dari kegiatan\" yang bermanfaat Jurusan Ilmu kesehatan masyarakat Angkatan 2024 Me time Olahraga Untuk mengembangkan minat dan bakat, menambah pengalaman, serta memperluas relasi. Jurusan Akuntansi Angkatan 2025 Tidur Tidur dan membaca buku Tujuan saya mengikuti Unit Kegiatan Mahasiswa (UKM) adalah untuk mengembangkan potensi, minat, dan bakat yang saya miliki. Selain itu, saya ingin menambah pengalaman organisasi, memperluas relasi pertemanan, meningkatkan kemampuan bekerja sama dalam tim, serta melatih jiwa kepemimpinan dan tanggung jawab. Dengan bergabung dalam UKM, saya berharap dapat berkontribusi aktif dalam berbagai kegiatan kampus dan memperoleh pengalaman yang bermanfaat untuk pengembangan diri di masa depan. Jurusan Pendidikan Bahasa dan Sastra Indonesia Angkatan 2024 Kegiatan yang paling saya sukai di luar perkuliahan adalah mengikuti berbagai kegiatan organisasi, kepanitiaan, serta kompetisi akademik. Melalui kegiatan tersebut, saya dapat mengembangkan kemampuan komunikasi, kerja sama tim, kepemimpinan, dan manajemen waktu. Selain itu, saya juga senang mengikuti program kreativitas mahasiswa dan kegiatan yang berkaitan dengan pengembangan inovasi serta teknologi karena memberikan kesempatan untuk belajar hal-hal baru, memperluas relasi, dan mengasah kemampuan berpikir kritis dalam menyelesaikan masalah. Bagi saya, kegiatan di luar perkuliahan tidak hanya menjadi sarana untuk mengembangkan diri, tetapi juga sebagai wadah untuk memberikan kontribusi positif kepada lingkungan sekitar. Jika memiliki waktu luang, saya biasanya memanfaatkannya untuk melakukan kegiatan yang produktif dan bermanfaat, seperti membaca artikel atau jurnal untuk menambah wawasan, mencari referensi terkait tugas maupun kompetisi yang sedang saya ikuti, serta mengembangkan ide-ide kreatif untuk proyek atau karya tulis. Selain itu, saya juga menyukai kegiatan hiburan seperti mendengarkan musik, menonton film, dan menghabiskan waktu bersama keluarga atau teman untuk menjaga keseimbangan antara aktivitas akademik dan kehidupan pribadi. Dengan cara tersebut, waktu luang dapat menjadi sarana untuk beristirahat sekaligus mengembangkan diri. Tujuan saya mengikuti Unit Kegiatan Mahasiswa (UKM) adalah untuk mengembangkan potensi diri di luar bidang akademik, menambah pengalaman organisasi, serta meningkatkan kemampuan soft skills seperti komunikasi, kerja sama tim, kepemimpinan, dan manajemen waktu. Selain itu, saya ingin memperluas relasi dengan mahasiswa dari berbagai latar belakang, belajar dari pengalaman anggota lain, serta berkontribusi aktif dalam kegiatan yang diselenggarakan UKM. Saya percaya bahwa keterlibatan dalam UKM dapat membantu saya menjadi pribadi yang lebih aktif, bertanggung jawab, dan siap menghadapi tantangan di dunia kerja maupun kehidupan bermasyarakat. Jurusan Pendidikan bahasa dan sastra indonesia Angkatan 2024 Menari Membaca buku Untuk mencari relasi dan untuk mencari ilmu tentang bagaimana kita memulai usaha sendiri Jurusan Ilmu lingkungan Angkatan 2026 Nongkrong Kerja tugas Manamba wawasan Jurusan S1 teknik sipil Angkatan 2024 Kumpul sama teman kerja tugas di cafe Menarik Jurusan Agribisnis Angkatan 2024 Saya suka melihat pemandangan alam yang indah Menonton video edukasi tentang dunia pertanian Ingin mengetahui lebih dalam dan menambah ilmu serta wawasan"
+    },
+    {
+        "id": 2,
+        "ukm_name": "UKM Bahasa Asing",
+        "category": "Pendidikan",
+        "description": "Wadah untuk pengembangan minat, bakat, dan pengalaman berorganisasi mahasiswa di bidang UKM Bahasa Asing. Menyelenggarakan berbagai kegiatan yang bermanfaat, membangun relasi, serta meningkatkan soft skill kepemimpinan, kerja sama tim, dan kepribadian yang aktif untuk dunia kerja dan masyarakat.",
+        "nlp_profile": "Jurusan Ilmu Komunikasi Angkatan 2023 Saya mengikuti dua kegiatan di luar perkuliahan yaitu ukm bahasa asing dan juga kawan inspirasi kendari, keduanya memiliki keseruannya masing masing yang tentu sangat menambah pengalaman baru, kegiatan ny juga beragam kalau di ukm saya paling senang saat supercamp karena pada saat itu kita camping bersama dan juga seru seruan tentunya, dan kalau di kawan inspirasi kendari saya juga punya banyak moment bagus seperti pada saat sapa pulau ke bau bau dan juga pijar inspirasi dimana kita ke sekolah sekolah untuk menginspirasi anak anak dan juga mengenalkan berbagai profesi agar anak anak bisa terinspirasi untuk terus berkembang dan meraih cita citanya Saya biasa mengikuti volunteer yang bermain dengan anak anak Untuk belajar bahasa asing, menambah relasi, dan juga mengembangkan skill dalam berkomunikasi menggunakan bahasa asing Jurusan Ilmu Komputer Angkatan 2023 Kerja sampingan, fokus cari duit lebih baik dari kuliah membaca, saya suka membaca saya tertarik mengikuti ukm bahasa asing karena pasti akan mempelajari dan meningkatkan skill berbahasa asing saya, jadi saya lebih pro membaca hal-hal yang berbahasa asing Jurusan ilmu komunikasi Angkatan 2024 ketika di luar perkuliahan saya senang menonton film, podcast dan baca buku nonton podcast, baca buku, nonton film ingin belajar bahasa asing Jurusan ilmu komputer Angkatan 24 Balap liar Mancing Ingin tau Jurusan Teknik/Teknik Sipil Angkatan 2024 Kerja tugas di luar Kerja tugas atau nonton memperbanyak relasi dan pengalaman"
+    },
+    {
+        "id": 3,
+        "ukm_name": "UKM Penalaran",
+        "category": "Pendidikan",
+        "description": "Wadah untuk pengembangan minat, bakat, dan pengalaman berorganisasi mahasiswa di bidang UKM Penalaran. Menyelenggarakan berbagai kegiatan yang bermanfaat, membangun relasi, serta meningkatkan soft skill kepemimpinan, kerja sama tim, dan kepribadian yang aktif untuk dunia kerja dan masyarakat.",
+        "nlp_profile": "Jurusan Pendidikan Dokter Angkatan 2025 Kegiatan yang paling saya sukai di luar perkuliahan adalah bermain badminton. Saya senang bermain badminton karena olahraga ini menyenangkan, dapat menjaga kebugaran tubuh, serta membantu mengurangi stres setelah menjalani aktivitas perkuliahan. Selain itu, bermain badminton juga melatih konsentrasi, kerja sama, dan sportivitas. Biasanya saya bermain bersama teman-teman pada waktu luang, sehingga kegiatan ini juga menjadi sarana untuk mempererat hubungan dan menambah semangat dalam menjalani keseharian. Olahraga untuk mengembangkan kemampuan berpikir kritis, menambah wawasan, serta meningkatkan kemampuan menulis dan penelitian ilmiah."
+    },
+    {
+        "id": 4,
+        "ukm_name": "UKM KSR PMI",
+        "category": "Kesehatan & Sosial",
+        "description": "Wadah untuk pengembangan minat, bakat, dan pengalaman berorganisasi mahasiswa di bidang UKM KSR PMI. Menyelenggarakan berbagai kegiatan yang bermanfaat, membangun relasi, serta meningkatkan soft skill kepemimpinan, kerja sama tim, dan kepribadian yang aktif untuk dunia kerja dan masyarakat.",
+        "nlp_profile": "Wadah untuk pengembangan minat, bakat, dan pengalaman berorganisasi mahasiswa di bidang UKM KSR PMI. Menyelenggarakan berbagai kegiatan yang bermanfaat, membangun relasi, serta meningkatkan soft skill kepemimpinan, kerja sama tim, dan kepribadian yang aktif untuk dunia kerja dan masyarakat."
+    },
+    {
+        "id": 5,
+        "ukm_name": "UKM Seni",
+        "category": "Seni & Budaya",
+        "description": "Wadah untuk pengembangan minat, bakat, dan pengalaman berorganisasi mahasiswa di bidang UKM Seni. Menyelenggarakan berbagai kegiatan yang bermanfaat, membangun relasi, serta meningkatkan soft skill kepemimpinan, kerja sama tim, dan kepribadian yang aktif untuk dunia kerja dan masyarakat.",
+        "nlp_profile": "Jurusan Ilmu Komputer Angkatan 2024 Saya pling suka latiahn menari Tidur Mengasah kemampuan seni Jurusan Teknik Sipil Angkatan 2024 Kegiatan yang saya sukai yaitu ikut organisasi paguyuban daerah dan menari. Nonton vidio tari Tujuan saya mengikuti UKM (Unit Kegiatan Mahasiswa) adalah untuk mengembangkan kemampuan dan potensi diri di luar bidang akademik. Melalui UKM, saya dapat menambah pengalaman, memperluas relasi pertemanan, serta melatih keterampilan seperti komunikasi, kerja sama tim, kepemimpinan, dan manajemen organisasi. Selain itu, saya ingin berkontribusi dalam berbagai kegiatan yang bermanfaat bagi kampus. Dengan bergabung dalam UKM, saya berharap dapat memperoleh pengalaman yang dapat menunjang pengembangan diri. Jurusan Ilmu Komputer Angkatan 2024 Membuat karya seni atau kerajinan tangan seperti menggambar, melukis, merajut dan menjahit. Menggambar dan melukis Mengembangkan skill komunikasi serta melatih kerjasama dalam berorganisasi"
+    },
+    {
+        "id": 6,
+        "ukm_name": "UKM Selam",
+        "category": "Olahraga & Alam",
+        "description": "Wadah untuk pengembangan minat, bakat, dan pengalaman berorganisasi mahasiswa di bidang UKM Selam. Menyelenggarakan berbagai kegiatan yang bermanfaat, membangun relasi, serta meningkatkan soft skill kepemimpinan, kerja sama tim, dan kepribadian yang aktif untuk dunia kerja dan masyarakat.",
+        "nlp_profile": "Jurusan ILMU KOMPUTER Angkatan 2024 Saya senang mempelajari teknologi dan mendengarkan musik, serta mengembangkan kemampuan bahasa Inggris. mendengarkan musik, membaca informasi yang bermanfaat, dan menghabiskan waktu bersama teman dan keluarga. Karena tertarik dengan kegiatan tersebut Jurusan ILmu Komputer Angkatan 2024 Kegiatan yang pling saya sukai adalah mabar game bersama teman satu kos Lari Agar mendapatkan pengalaman baru"
+    },
+    {
+        "id": 7,
+        "ukm_name": "UKM SAR",
+        "category": "Kemanusiaan",
+        "description": "Wadah untuk pengembangan minat, bakat, dan pengalaman berorganisasi mahasiswa di bidang UKM SAR. Menyelenggarakan berbagai kegiatan yang bermanfaat, membangun relasi, serta meningkatkan soft skill kepemimpinan, kerja sama tim, dan kepribadian yang aktif untuk dunia kerja dan masyarakat.",
+        "nlp_profile": "Jurusan ILMU LINGKUNGAN Angkatan 2025 Ndd Ndd Nda tau Jurusan Ilmu Lingkungan Angkatan 2025 ndd ndd ndada"
+    },
+    {
+        "id": 8,
+        "ukm_name": "UKM Pramuka",
+        "category": "Kepemudaan",
+        "description": "Wadah untuk pengembangan minat, bakat, dan pengalaman berorganisasi mahasiswa di bidang UKM Pramuka. Menyelenggarakan berbagai kegiatan yang bermanfaat, membangun relasi, serta meningkatkan soft skill kepemimpinan, kerja sama tim, dan kepribadian yang aktif untuk dunia kerja dan masyarakat.",
+        "nlp_profile": "Wadah untuk pengembangan minat, bakat, dan pengalaman berorganisasi mahasiswa di bidang UKM Pramuka. Menyelenggarakan berbagai kegiatan yang bermanfaat, membangun relasi, serta meningkatkan soft skill kepemimpinan, kerja sama tim, dan kepribadian yang aktif untuk dunia kerja dan masyarakat."
+    },
+    {
+        "id": 9,
+        "ukm_name": "UKM Pencak Silat UHO",
+        "category": "Olahraga Beladiri",
+        "description": "Wadah untuk pengembangan minat, bakat, dan pengalaman berorganisasi mahasiswa di bidang UKM Pencak Silat UHO. Menyelenggarakan berbagai kegiatan yang bermanfaat, membangun relasi, serta meningkatkan soft skill kepemimpinan, kerja sama tim, dan kepribadian yang aktif untuk dunia kerja dan masyarakat.",
+        "nlp_profile": "Jurusan Pendidikan Akuntansi Angkatan 2024 Healing bersama teman dan keluarga Main Hanya untuk kesenangan mengisi waktu luang Jurusan Ilmu komunikasi Angkatan 23 Hal yg paling saya sukai di luar perkuliahan memasak dan menikmati waktu luang ku saat di asrama Biasanya membersihkan dan juga memasak Tujuanku agar bisa melindungi diri sendiri dan"
+    },
+    {
+        "id": 10,
+        "ukm_name": "UKM Ketahanan Nasional",
+        "category": "Kepemudaan",
+        "description": "Wadah untuk pengembangan minat, bakat, dan pengalaman berorganisasi mahasiswa di bidang UKM Ketahanan Nasional. Menyelenggarakan berbagai kegiatan yang bermanfaat, membangun relasi, serta meningkatkan soft skill kepemimpinan, kerja sama tim, dan kepribadian yang aktif untuk dunia kerja dan masyarakat.",
+        "nlp_profile": "Jurusan ilkom Angkatan 2024 menyanyi jalan-jalan tambah pengalaman"
+    },
+    {
+        "id": 11,
+        "ukm_name": "UKM Mahacala",
+        "category": "Pencinta Alam",
+        "description": "Wadah untuk pengembangan minat, bakat, dan pengalaman berorganisasi mahasiswa di bidang UKM Mahacala. Menyelenggarakan berbagai kegiatan yang bermanfaat, membangun relasi, serta meningkatkan soft skill kepemimpinan, kerja sama tim, dan kepribadian yang aktif untuk dunia kerja dan masyarakat.",
+        "nlp_profile": "Wadah untuk pengembangan minat, bakat, dan pengalaman berorganisasi mahasiswa di bidang UKM Mahacala. Menyelenggarakan berbagai kegiatan yang bermanfaat, membangun relasi, serta meningkatkan soft skill kepemimpinan, kerja sama tim, dan kepribadian yang aktif untuk dunia kerja dan masyarakat."
+    },
+    {
+        "id": 12,
+        "ukm_name": "UKM Langkoe Diving Club (LDC)",
+        "category": "Olahraga & Alam",
+        "description": "Wadah untuk pengembangan minat, bakat, dan pengalaman berorganisasi mahasiswa di bidang UKM Langkoe Diving Club (LDC). Menyelenggarakan berbagai kegiatan yang bermanfaat, membangun relasi, serta meningkatkan soft skill kepemimpinan, kerja sama tim, dan kepribadian yang aktif untuk dunia kerja dan masyarakat.",
+        "nlp_profile": "Jurusan Ilmu komputer Angkatan 2023 Berenang Tidak ada hanya rebahan Menyalurkan hobby"
+    },
+    {
+        "id": 13,
+        "ukm_name": "UKM Marching Band",
+        "category": "Seni & Budaya",
+        "description": "Wadah untuk pengembangan minat, bakat, dan pengalaman berorganisasi mahasiswa di bidang UKM Marching Band. Menyelenggarakan berbagai kegiatan yang bermanfaat, membangun relasi, serta meningkatkan soft skill kepemimpinan, kerja sama tim, dan kepribadian yang aktif untuk dunia kerja dan masyarakat.",
+        "nlp_profile": "Wadah untuk pengembangan minat, bakat, dan pengalaman berorganisasi mahasiswa di bidang UKM Marching Band. Menyelenggarakan berbagai kegiatan yang bermanfaat, membangun relasi, serta meningkatkan soft skill kepemimpinan, kerja sama tim, dan kepribadian yang aktif untuk dunia kerja dan masyarakat."
+    },
+    {
+        "id": 14,
+        "ukm_name": "UKM Jurnalistik",
+        "category": "Jurnalistik",
+        "description": "Wadah untuk pengembangan minat, bakat, dan pengalaman berorganisasi mahasiswa di bidang UKM Jurnalistik. Menyelenggarakan berbagai kegiatan yang bermanfaat, membangun relasi, serta meningkatkan soft skill kepemimpinan, kerja sama tim, dan kepribadian yang aktif untuk dunia kerja dan masyarakat.",
+        "nlp_profile": "Jurusan Jurnalistik Angkatan 2023 Ikut kegiatan organisasi eksternal Joging Menambah edukasi Jurusan Kehutanan Angkatan 2025 Saya suka dari perkuliahan ini karna asik dan loaylitas Berdiskusi Untuk melancarkan cara berbicara sya dan pemahaman saya"
+    },
+    {
+        "id": 15,
+        "ukm_name": "UKM Fotografi",
+        "category": "Seni & Budaya",
+        "description": "Wadah untuk pengembangan minat, bakat, dan pengalaman berorganisasi mahasiswa di bidang UKM Fotografi. Menyelenggarakan berbagai kegiatan yang bermanfaat, membangun relasi, serta meningkatkan soft skill kepemimpinan, kerja sama tim, dan kepribadian yang aktif untuk dunia kerja dan masyarakat.",
+        "nlp_profile": "Jurusan Ilmu Komputer Angkatan 2023 Suka memfoto serta bikin video di kota maupun luar kota Kalau bukan main game ya ngoding, atau gak jalan jalan Sesuai dengan hobi saya Jurusan Ilmu Komunikasi Angkatan 2023 Kegiatan yang paling saya sukai di luar perkuliahan yaitu ikut show atau kegiatan modeling Jadi muse Saya ikut UKM fotografi karena ingin menambah pengetahuan dan keterampilan di bidang fotografi. Selain itu, sebagai mahasiswa Ilmu Komunikasi, saya melihat fotografi sebagai salah satu media komunikasi visual yang menarik untuk dipelajari. Jurusan Ilmu Komputer Angkatan 2024 main game olahraga menambah pengalaman Jurusan ilmu komputer Angkatan 2024 ngumpul bersama teman” kerja apa yang bisa dikerjakan untuk menambah skil memoto Jurusan Teknik Sipil Angkatan 2024 berdiam diri di kos nonton menambah pengalaman baru"
+    },
+    {
+        "id": 16,
+        "ukm_name": "UKM Google Developer Student Clubs",
+        "category": "Sains & Teknologi",
+        "description": "Wadah untuk pengembangan minat, bakat, dan pengalaman berorganisasi mahasiswa di bidang UKM Google Developer Student Clubs. Menyelenggarakan berbagai kegiatan yang bermanfaat, membangun relasi, serta meningkatkan soft skill kepemimpinan, kerja sama tim, dan kepribadian yang aktif untuk dunia kerja dan masyarakat.",
+        "nlp_profile": "Jurusan Ilmu Komputer Angkatan 24 ngumpul sama my teman teman ngoding kembangkan skill Jurusan Ilmu Komputer Angkatan 2024 saya suka mengulik teknologi seperti kode program. Untuk waktu luang, saya lebih banyak ke belajar koding begitu agar saya lebih mendalami hal bidang yang saya suka Jurusan ilmu komputer Angkatan 2024 menjelajah hutan, nonton horor dan Ultraman serta membaca novel jarang punya waktu luang sih gueh #mahasiswasibuk (membaca novel) biar keren + gacor Jurusan Sosiologi Angkatan 2025 bersosialisasi bersama teman dan senior\" kerja Tujuan saya mengikuti UKM Google Developer Student Clubs adalah untuk menambah wawasan dan keterampilan di bidang teknologi, memperluas relasi dengan sesama mahasiswa, serta mengembangkan kemampuan kerja sama dan kepemimpinan yang bermanfaat untuk dunia kerja di masa depan. Jurusan Ilmu Komputer Angkatan 2024 Men ML Men ML Mau saja"
+    }
 ]

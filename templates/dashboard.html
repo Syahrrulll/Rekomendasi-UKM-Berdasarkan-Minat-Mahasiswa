@@ -1,27 +1,63 @@
 {% extends 'base.html' %}
 
-{% block title %}Dashboard Admin{% endblock %}
+{% block title %}Dashboard Admin | UHO AI-Recommend{% endblock %}
 
 {% block content %}
-<div class="dashboard-section">
-    <h2 class="text-center mb-4 gradient-text">Dashboard Statistik Rekomendasi</h2>
-    
-    <div class="grid grid-2">
-        <div class="card glass-effect text-center">
-            <h3>Total Akses API</h3>
-            <p class="display-1 gradient-text">152</p>
-            <p>Pencarian minat diproses minggu ini</p>
+<main class="relative z-10 max-w-[1280px] mx-auto px-6 md:px-12 pt-28 pb-12">
+    <div class="mb-10 text-center">
+        <p class="text-xs font-bold tracking-wider text-slate-500 uppercase mb-1">Overview</p>
+        <h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:28px;font-weight:700;color:#F8FAFC;">
+            Dashboard Statistik Rekomendasi
+        </h2>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+        <div class="bg-[#1E293B] border border-slate-800 rounded-xl p-8 flex flex-col items-center justify-center text-center space-y-3 hover:border-[#38BDF8] transition-colors">
+            <span class="material-symbols-outlined" style="font-size:32px;color:#38BDF8;">analytics</span>
+            <h3 class="text-slate-300 font-semibold text-sm uppercase tracking-widest">Total Akses AI</h3>
+            <p style="font-family:'Plus Jakarta Sans',sans-serif;font-size:48px;font-weight:800;color:#F8FAFC;">{{ total_akses }}</p>
+            <p class="text-slate-500 text-xs">Total pencarian minat mahasiswa sejauh ini</p>
         </div>
-        <div class="card glass-effect text-center">
-            <h3>UKM Terpopuler</h3>
-            <p class="display-1 gradient-text">#1</p>
-            <p>Data Science Club</p>
+        <div class="bg-[#1E293B] border border-slate-800 rounded-xl p-8 flex flex-col items-center justify-center text-center space-y-3 hover:border-[#818CF8] transition-colors">
+            <span class="material-symbols-outlined" style="font-size:32px;color:#818CF8;">military_tech</span>
+            <h3 class="text-slate-300 font-semibold text-sm uppercase tracking-widest">UKM Terpopuler</h3>
+            <p style="font-family:'Plus Jakarta Sans',sans-serif;font-size:24px;font-weight:800;color:#F8FAFC;">{{ popular_ukm_name }}</p>
+            <p class="text-slate-500 text-xs">Paling sering direkomendasikan sistem</p>
         </div>
     </div>
     
-    <div class="card glass-effect mt-4 text-center">
-        <h3>Fitur dalam pengembangan</h3>
-        <p>Grafik distribusi kategori minat mahasiswa dan log historis akan tampil di sini pada pembaruan berikutnya.</p>
+    <div class="max-w-4xl mx-auto mt-6">
+        <div class="bg-[#0F172A] border border-slate-800 rounded-xl p-6">
+            <h3 class="text-slate-300 font-semibold text-sm flex items-center justify-center gap-2 mb-6 uppercase tracking-widest">
+                <span class="material-symbols-outlined" style="font-size:18px;color:#38BDF8;">groups</span> Tim Pengembang Kelompok 8
+            </h3>
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-4 text-center">
+                <div class="p-3 bg-[#1E293B] rounded-lg border border-slate-800 transition-colors hover:border-[#38BDF8]">
+                    <p class="text-xs text-slate-500 font-bold mb-1 uppercase tracking-wider">Data Engineer</p>
+                    <p class="text-sm text-slate-100 font-semibold">Citong</p>
+                </div>
+                <div class="p-3 bg-[#1E293B] rounded-lg border border-slate-800 transition-colors hover:border-[#38BDF8]">
+                    <p class="text-xs text-[#38BDF8] font-bold mb-1 uppercase tracking-wider">ML Engineer</p>
+                    <p class="text-sm text-slate-100 font-semibold">Syahrul</p>
+                </div>
+                <div class="p-3 bg-[#1E293B] rounded-lg border border-slate-800 transition-colors hover:border-[#38BDF8]">
+                    <p class="text-xs text-slate-500 font-bold mb-1 uppercase tracking-wider">UI/UX Designer</p>
+                    <p class="text-sm text-slate-100 font-semibold">Farris (All)</p>
+                </div>
+                <div class="p-3 bg-[#1E293B] rounded-lg border border-slate-800 transition-colors hover:border-[#38BDF8]">
+                    <p class="text-xs text-slate-500 font-bold mb-1 uppercase tracking-wider">Software Engineer</p>
+                    <p class="text-sm text-slate-100 font-semibold">ama</p>
+                </div>
+                <div class="p-3 bg-[#1E293B] rounded-lg border border-slate-800 transition-colors hover:border-[#38BDF8]">
+                    <p class="text-xs text-slate-500 font-bold mb-1 uppercase tracking-wider">Dokumenter</p>
+                    <p class="text-sm text-slate-100 font-semibold">Citra</p>
+                </div>
+                <div class="p-3 bg-[#1E293B] rounded-lg border border-slate-800 transition-colors hover:border-[#38BDF8]">
+                    <p class="text-xs text-slate-500 font-bold mb-1 uppercase tracking-wider">Tester</p>
+                    <p class="text-sm text-slate-100 font-semibold">Rizky</p>
+                </div>
+            </div>
+        </div>
     </div>
-</div>
+</main>
 {% endblock %}

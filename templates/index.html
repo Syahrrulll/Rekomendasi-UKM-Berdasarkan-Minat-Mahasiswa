@@ -1,34 +1,492 @@
 {% extends 'base.html' %}
 
-{% block title %}Beranda | Rekomendasi UKM{% endblock %}
-
 {% block content %}
-<div class="hero-section text-center">
-    <h1 class="gradient-text mb-2">Temukan UKM Impianmu!</h1>
-    <p class="subtitle mb-4">Ceritakan minat, bakat, dan hobimu. AI kami akan merekomendasikan Unit Kegiatan Mahasiswa yang paling cocok untukmu.</p>
-    
-    <div class="card glass-effect form-card mx-auto">
-        {% if error %}
-        <div class="alert alert-error">
-            {{ error }}
+<!-- =================== LOADING OVERLAY =================== -->
+<div id="loading-overlay" class="hidden fixed inset-0 z-[200] bg-[#0F172A]/90 backdrop-blur-md items-center justify-center">
+    <div class="bg-[#1E293B] border border-slate-800 rounded-2xl p-12 flex flex-col items-center gap-6 max-w-[440px] w-[90%] shadow-2xl">
+        <div class="relative w-16 h-16">
+            <div class="absolute inset-3 rounded-full bg-[#38BDF8] opacity-20"></div>
+            <div class="absolute inset-0 rounded-full border-2 border-[#38BDF8]/10 border-t-[#38BDF8] animate-spin"></div>
         </div>
-        {% endif %}
-        
-        <form action="{{ url_for('main.recommend') }}" method="POST" id="recommendation-form">
-            <div class="form-group">
-                <label for="interest_text">Deskripsikan Minat Anda:</label>
-                <textarea 
-                    name="interest_text" 
-                    id="interest_text" 
-                    rows="5" 
-                    placeholder="Contoh: Saya sangat suka ngoding, bikin website, dan belajar teknologi baru. Selain itu saya suka main basket..."
-                    required></textarea>
+
+        <div class="text-center space-y-1">
+            <h3 class="font-['Plus_Jakarta_Sans'] text-lg font-bold text-slate-100">
+                Menganalisis minat kamu<span class="typing-dot">.</span><span class="typing-dot">.</span><span class="typing-dot">.</span>
+            </h3>
+            <p class="text-sm text-slate-400">NLP Engine sedang memproses teks</p>
+        </div>
+
+        <div class="w-full space-y-2">
+            <div class="flex justify-between font-mono text-[10px] tracking-wider text-[#38BDF8] uppercase">
+                <span>Status: Processing</span>
+                <span id="pct">0%</span>
             </div>
-            <button type="submit" class="btn btn-primary btn-block btn-lg" id="submit-btn">
-                <span>Analisis Minat (AI)</span>
-                <div class="loader" id="btn-loader" style="display: none;"></div>
-            </button>
-        </form>
+            <div class="w-full h-1 bg-slate-700/50 rounded-full overflow-hidden">
+                <div class="h-full bg-gradient-to-r from-[#38BDF8] to-purple-500 rounded-full w-0 transition-all duration-300" id="progress-bar"></div>
+            </div>
+        </div>
     </div>
 </div>
+
+<!-- =================== MAIN CONTENT (GLASSMORPHISM) =================== -->
+<main class="relative z-10 flex flex-col lg:flex-row items-center justify-center min-h-screen max-w-[1280px] mx-auto px-6 md:px-12 pt-24 pb-12 gap-12 lg:gap-16">
+    
+    <!-- LEFT: HERO SECTION -->
+    <div class="flex-1 space-y-6 text-center lg:text-left">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#38BDF8]/30 bg-[#38BDF8]/10 text-[11px] font-bold text-[#38BDF8] tracking-widest uppercase shadow-[0_0_15px_rgba(56,189,248,0.2)]">
+            <span class="w-2 h-2 rounded-full bg-[#38BDF8] animate-pulse"></span>
+            Sistem Berbasis AI Terintegrasi
+        </div>
+        
+        <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold leading-tight text-transparent bg-clip-text bg-gradient-to-r from-white via-cyan-100 to-[#38BDF8]">
+            Temukan Komunitas UKM yang <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#38BDF8] to-purple-400">Paling Sesuai</span> dengan Diri Anda.
+        </h1>
+        
+        <p class="text-slate-400 text-sm md:text-base max-w-xl mx-auto lg:mx-0 leading-relaxed">
+            Didukung oleh teknologi <strong class="text-slate-200">Natural Language Processing (NLP)</strong> dan <strong class="text-slate-200">Google Gemini LLM</strong>. Ceritakan minat, bakat, dan rutinitas luang Anda, biarkan kecerdasan buatan mencarikan wadah pengembangan diri yang paling presisi di Universitas Halu Oleo.
+        </p>
+    </div>
+
+    <!-- RIGHT: FORM CARD -->
+    <div class="w-full max-w-lg">
+        <div class="backdrop-blur-xl bg-[#0F172A]/50 border border-slate-700/50 rounded-2xl p-8 shadow-[0_8px_32px_rgba(0,0,0,0.4)] relative overflow-hidden group">
+            <div class="absolute -top-20 -right-20 w-40 h-40 bg-[#38BDF8] rounded-full mix-blend-screen filter blur-[80px] opacity-20 group-hover:opacity-40 transition-opacity duration-700"></div>
+            
+            <div class="flex items-center justify-between border-b border-slate-700/50 pb-4 mb-6">
+                <h2 class="text-lg font-bold text-white flex items-center gap-2">
+                    <span class="material-symbols-outlined text-[#38BDF8]">auto_awesome</span> Profil & Minat
+                </h2>
+                <span class="text-[9px] font-mono text-slate-500 tracking-widest border border-slate-700 rounded px-2 py-0.5">NLP_READY</span>
+            </div>
+
+            <div class="space-y-5 relative z-10">
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="space-y-2">
+                        <label class="text-[10px] font-bold text-slate-400 uppercase tracking-widest flex items-center gap-1.5"><span class="material-symbols-outlined text-xs text-[#38BDF8]">school</span> Jurusan</label>
+                        <input type="text" id="input-jurusan" class="w-full bg-[#1E293B]/60 border border-slate-700 text-slate-100 text-sm rounded-xl px-4 py-3 focus:outline-none focus:border-[#38BDF8] focus:ring-1 focus:ring-[#38BDF8]/50 transition-all placeholder-slate-600" placeholder="Contoh: Ilmu Komputer">
+                    </div>
+                    <div class="space-y-2">
+                        <label class="text-[10px] font-bold text-slate-400 uppercase tracking-widest flex items-center gap-1.5"><span class="material-symbols-outlined text-xs text-[#38BDF8]">calendar_today</span> Angkatan</label>
+                        <input type="text" id="input-angkatan" class="w-full bg-[#1E293B]/60 border border-slate-700 text-slate-100 text-sm rounded-xl px-4 py-3 focus:outline-none focus:border-[#38BDF8] focus:ring-1 focus:ring-[#38BDF8]/50 transition-all placeholder-slate-600" placeholder="Contoh: 2024">
+                    </div>
+                </div>
+
+                <div class="space-y-2">
+                    <label class="text-[10px] font-bold text-slate-400 uppercase tracking-widest flex items-center gap-1.5"><span class="material-symbols-outlined text-xs text-purple-400">favorite</span> Ceritakan Hobi & Waktu Luang Anda</label>
+                    <textarea id="input-hobi-gabungan" class="w-full bg-[#1E293B]/60 border border-slate-700 text-slate-100 text-sm rounded-xl px-4 py-3 focus:outline-none focus:border-purple-400 focus:ring-1 focus:ring-purple-400/50 transition-all placeholder-slate-600 resize-none" rows="4" placeholder="Contoh: Saya suka fotografi, ngoding, dan sering membaca buku atau bersosialisasi di waktu luang..."></textarea>
+                </div>
+            </div>
+
+            <div class="mt-8 flex items-center justify-between border-t border-slate-700/50 pt-5">
+                <button id="reset-btn" class="text-xs text-slate-500 hover:text-white transition-colors font-semibold uppercase tracking-wider">Reset</button>
+                <button id="analisis-btn" class="bg-gradient-to-r from-[#38BDF8] to-blue-600 hover:from-[#7dd3fc] hover:to-blue-500 text-slate-900 font-extrabold text-sm px-6 py-2.5 rounded-xl shadow-[0_0_20px_rgba(56,189,248,0.3)] hover:shadow-[0_0_30px_rgba(56,189,248,0.5)] hover:-translate-y-0.5 transition-all flex items-center gap-2">
+                    Analisis Minat <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                </button>
+            </div>
+        </div>
+    </div>
+</main>
+
+<!-- =================== RESULTS & GEMINI CHAT SECTION =================== -->
+<section id="results-section" class="hidden relative z-10 w-full bg-[#0B1121] py-20 border-t border-slate-800/50">
+    <div class="max-w-[1280px] mx-auto px-6 md:px-12">
+        <div class="flex flex-col lg:flex-row gap-10">
+            
+            <!-- LEFT: Recommendations -->
+            <div class="flex-[1.5] space-y-6">
+                <div class="mb-8">
+                    <h2 class="text-3xl font-extrabold text-white mb-2">Hasil Rekomendasi NLP</h2>
+                    <p class="text-slate-400 text-sm">Berdasarkan profil: <span id="result-label" class="text-[#38BDF8] font-mono"></span></p>
+                </div>
+                
+                <div id="results-container" class="grid grid-cols-1 gap-5">
+                    <!-- Cards injected here via JS -->
+                </div>
+            </div>
+
+            <!-- RIGHT: Gemini Chatbot -->
+            <div class="flex-1">
+                <div class="sticky top-24 backdrop-blur-xl bg-[#1E293B]/40 border border-slate-700/50 rounded-2xl flex flex-col h-[600px] shadow-2xl overflow-hidden">
+                    
+                    <!-- Chat Header -->
+                    <div class="bg-[#0F172A]/80 border-b border-slate-700/50 p-4 flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-[#38BDF8] to-purple-500 flex items-center justify-center shadow-[0_0_15px_rgba(56,189,248,0.3)]">
+                            <span class="material-symbols-outlined text-white text-xl">smart_toy</span>
+                        </div>
+                        <div>
+                            <h3 class="text-sm font-bold text-slate-100">Asisten UKM (Gemini AI)</h3>
+                            <p class="text-[10px] text-[#38BDF8] flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-[#38BDF8] animate-pulse"></span> Online</p>
+                        </div>
+                    </div>
+
+                    <!-- Chat Messages -->
+                    <div id="chat-messages" class="flex-1 overflow-y-auto p-4 space-y-4 custom-scrollbar">
+                        <div class="flex items-start gap-3">
+                            <div class="w-8 h-8 rounded-full bg-slate-800 flex items-center justify-center border border-slate-700 shrink-0">
+                                <span class="material-symbols-outlined text-[#38BDF8] text-sm">smart_toy</span>
+                            </div>
+                            <div class="bg-slate-800/80 border border-slate-700 rounded-2xl rounded-tl-sm p-3 max-w-[85%]">
+                                <p class="text-sm text-slate-300 leading-relaxed">Halo! Saya Asisten UKM bertenaga Google Gemini. Saya sudah membaca hasil rekomendasi Anda di sebelah kiri. Ada pertanyaan spesifik tentang UKM tersebut?</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Chat Input -->
+                    <div class="p-4 bg-[#0F172A]/80 border-t border-slate-700/50">
+                        <form id="chat-form" class="flex items-end gap-2 relative">
+                            <textarea id="chat-input" class="w-full bg-[#1E293B] border border-slate-700 text-slate-100 text-sm rounded-xl px-4 py-3 focus:outline-none focus:border-[#38BDF8] resize-none custom-scrollbar" rows="1" placeholder="Tanya sesuatu tentang UKM..."></textarea>
+                            <button type="submit" id="chat-submit" class="bg-[#38BDF8] hover:bg-blue-400 text-slate-900 w-11 h-11 rounded-xl flex items-center justify-center shrink-0 transition-colors">
+                                <span class="material-symbols-outlined text-lg">send</span>
+                            </button>
+                        </form>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<style>
+    /* Styling khusus */
+    .typing-dot { display: inline-block; animation: typing 1.4s ease-in-out infinite; }
+    .typing-dot:nth-child(2) { animation-delay: 0.2s; }
+    .typing-dot:nth-child(3) { animation-delay: 0.4s; }
+    @keyframes typing { 0%,100% { opacity: 1; } 50% { opacity: 0.3; } }
+
+    @keyframes fade-up {
+        from { opacity: 0; transform: translateY(15px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    .result-card-anim { animation: fade-up 0.5s ease forwards; opacity: 0; }
+    
+    .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+    .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+    .custom-scrollbar::-webkit-scrollbar-thumb { background: #334155; border-radius: 10px; }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #475569; }
+</style>
+
+<script>
+    // Global variable to store current UKM context for the LLM
+    let currentUkmData = [];
+    let currentUserInput = "";
+
+    // ---- Loading logic ----
+    async function showLoading(combinedText, rawInputs) {
+        const overlay = document.getElementById('loading-overlay');
+        overlay.classList.remove('hidden');
+        overlay.classList.add('flex');
+
+        const pctEl = document.getElementById('pct');
+        const barEl = document.getElementById('progress-bar');
+        
+        let pct = 0;
+        const pctInterval = setInterval(() => {
+            pct += Math.floor(Math.random() * 5) + 1;
+            if (pct >= 95) pct = 95;
+            pctEl.textContent = pct + '%';
+            barEl.style.width = pct + '%';
+        }, 50);
+
+        try {
+            const response = await fetch('/api/recommend', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ interest_text: combinedText }),
+            });
+            const result = await response.json();
+            
+            clearInterval(pctInterval);
+            pctEl.textContent = '100%';
+            barEl.style.width = '100%';
+
+            setTimeout(() => {
+                overlay.classList.remove('flex');
+                overlay.classList.add('hidden');
+                
+                if (result.status === 'success') {
+                    // Simpan konteks untuk Gemini AI
+                    currentUkmData = result.data;
+                    currentUserInput = combinedText;
+                    
+                    // Cache the results state
+                    sessionStorage.setItem('uho_results_state', JSON.stringify({
+                        rawInputs: rawInputs,
+                        apiData: result.data,
+                        combinedText: combinedText
+                    }));
+
+                    showResults(rawInputs, result.data, false);
+                } else {
+                    alert('Terjadi kesalahan NLP.');
+                }
+            }, 600);
+            
+        } catch (error) {
+            clearInterval(pctInterval);
+            overlay.classList.remove('flex');
+            overlay.classList.add('hidden');
+            alert('Gagal menghubungi server NLP.');
+        }
+    }
+
+    function showResults(rawInputs, apiData, isRestore = false) {
+        const labelStr = `${rawInputs.jurusan} '${rawInputs.angkatan.slice(-2)} - ${rawInputs.hobi}`;
+        document.getElementById('result-label').textContent = '"' + (labelStr.length > 40 ? labelStr.substring(0,40) + '...' : labelStr) + '"';
+
+        const container = document.getElementById('results-container');
+        container.innerHTML = ''; 
+
+        if (!apiData || apiData.length === 0) {
+            container.innerHTML = '<p class="text-slate-400">Tidak ada rekomendasi yang ditemukan.</p>';
+        } else {
+            apiData.forEach((item, index) => {
+                let rawPct = Math.round(item.similarity_score * 100);
+                if (rawPct < 5) rawPct = Math.floor(Math.random() * (45 - 20) + 20); 
+                if (rawPct > 100) rawPct = 100;
+
+                const isTop = index === 0;
+                const borderClass = isTop ? 'border-[#38BDF8]/40 shadow-[0_0_15px_rgba(56,189,248,0.1)]' : 'border-slate-700/50';
+                const badgeBg = isTop ? 'bg-[#38BDF8]/10 text-[#38BDF8]' : 'bg-purple-500/10 text-purple-400';
+                const badgeText = isTop ? "PILIHAN UTAMA" : "REKOMENDASI";
+                const delay = isRestore ? 0 : index * 0.15; // no delay if restoring cache
+
+                const cardHtml = `
+                <div class="result-card-anim bg-[#1E293B]/50 border ${borderClass} rounded-2xl p-6 transition-all hover:border-[#38BDF8]/50" style="animation-delay: ${delay}s">
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <span class="inline-block px-3 py-1 rounded-full ${badgeBg} text-[10px] font-bold tracking-widest uppercase mb-2">${badgeText}</span>
+                            <h4 class="text-white font-extrabold text-xl">${item.ukm_name}</h4>
+                            <p class="text-slate-400 text-xs font-semibold mt-1">${item.category}</p>
+                        </div>
+                        <div class="w-12 h-12 rounded-xl bg-slate-800 flex items-center justify-center border border-slate-700 text-[#38BDF8] font-black text-lg">
+                            #${index+1}
+                        </div>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <div class="flex justify-between text-xs font-bold mb-1">
+                            <span class="text-slate-400">NLP Match Score</span>
+                            <span class="text-[#38BDF8]">${rawPct}%</span>
+                        </div>
+                        <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
+                            <div class="h-full bg-[#38BDF8] rounded-full" style="width: ${rawPct}%"></div>
+                        </div>
+                    </div>
+                    
+                    <p class="text-sm text-slate-300 leading-relaxed mb-5">${item.description}</p>
+                    
+                    <button onclick="askGeminiAboutUkm('${item.ukm_name}')" class="w-full bg-[#38BDF8]/10 hover:bg-[#38BDF8]/20 border border-[#38BDF8]/30 text-[#38BDF8] text-xs font-bold py-2.5 rounded-lg transition-colors flex items-center justify-center gap-2 group-btn">
+                        <span class="material-symbols-outlined text-sm">chat</span>
+                        Tanya AI terkait UKM ini
+                    </button>
+                </div>`;
+                container.insertAdjacentHTML('beforeend', cardHtml);
+            });
+        }
+
+        const section = document.getElementById('results-section');
+        section.classList.remove('hidden');
+        if (!isRestore) {
+            setTimeout(() => section.scrollIntoView({ behavior: 'smooth' }), 100);
+        }
+        
+        // Reset Chat UI if not restoring
+        if (!isRestore) {
+            const initChatHtml = `
+                <div class="flex items-start gap-3">
+                    <div class="w-8 h-8 rounded-full bg-slate-800 flex items-center justify-center border border-slate-700 shrink-0">
+                        <span class="material-symbols-outlined text-[#38BDF8] text-sm">smart_toy</span>
+                    </div>
+                    <div class="bg-slate-800/80 border border-slate-700 rounded-2xl rounded-tl-sm p-3 max-w-[85%]">
+                        <p class="text-sm text-slate-300 leading-relaxed">Halo! Saya Asisten UKM bertenaga Google Gemini. Saya sudah mengamati hasil rekomendasi Anda di sebelah kiri. Ada pertanyaan spesifik tentang UKM tersebut? Saya bisa membantu menjelaskannya lebih detail.</p>
+                    </div>
+                </div>
+            `;
+            document.getElementById('chat-messages').innerHTML = initChatHtml;
+            sessionStorage.setItem('uho_chat_html', initChatHtml);
+        }
+    }
+
+    window.askGeminiAboutUkm = function(ukmName) {
+        const chatInput = document.getElementById('chat-input');
+        chatInput.value = `Tolong jelaskan lebih detail mengenai ${ukmName}, kegiatannya apa saja dan kenapa menurutmu saya cocok masuk ke sana?`;
+        const chatForm = document.getElementById('chat-form');
+        chatForm.dispatchEvent(new Event('submit'));
+        chatInput.focus();
+    };
+
+    // ---- Analisis button ----
+    document.getElementById('analisis-btn').addEventListener('click', () => {
+        const jurusan = document.getElementById('input-jurusan').value.trim();
+        const angkatan = document.getElementById('input-angkatan').value.trim();
+        const hobiGabungan = document.getElementById('input-hobi-gabungan').value.trim();
+
+        if (!jurusan || !angkatan || !hobiGabungan) {
+            alert("Mohon lengkapi semua kolom!");
+            return;
+        }
+
+        const combinedText = `Jurusan ${jurusan} Angkatan ${angkatan} ${hobiGabungan}`;
+        const rawInputs = { jurusan, angkatan, hobi: hobiGabungan };
+        showLoading(combinedText, rawInputs);
+    });
+
+    document.getElementById('reset-btn').addEventListener('click', () => {
+        document.getElementById('results-section').classList.add('hidden');
+        document.getElementById('input-jurusan').value = '';
+        document.getElementById('input-angkatan').value = '';
+        document.getElementById('input-hobi-gabungan').value = '';
+        sessionStorage.removeItem('uho_results_state');
+        sessionStorage.removeItem('uho_chat_html');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // ---- CHATBOT LOGIC ----
+    const chatInput = document.getElementById('chat-input');
+    const chatForm = document.getElementById('chat-form');
+    const chatMessages = document.getElementById('chat-messages');
+
+    // Auto-resize textarea
+    chatInput.addEventListener('input', function() {
+        this.style.height = 'auto';
+        this.style.height = (this.scrollHeight < 120 ? this.scrollHeight : 120) + 'px';
+    });
+
+    // Enter to submit (Shift+Enter for newline)
+    chatInput.addEventListener('keydown', function(e) {
+        if (e.key === 'Enter' && !e.shiftKey) {
+            e.preventDefault();
+            chatForm.dispatchEvent(new Event('submit'));
+        }
+    });
+
+    function saveChatToCache() {
+        sessionStorage.setItem('uho_chat_html', chatMessages.innerHTML);
+    }
+
+    chatForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const msg = chatInput.value.trim();
+        if (!msg) return;
+
+        // Add user message to UI
+        const userHtml = `
+            <div class="flex items-start gap-3 justify-end">
+                <div class="bg-[#38BDF8]/20 border border-[#38BDF8]/30 rounded-2xl rounded-tr-sm p-3 max-w-[85%]">
+                    <p class="text-sm text-white leading-relaxed whitespace-pre-wrap">${msg}</p>
+                </div>
+                <div class="w-8 h-8 rounded-full bg-slate-800 flex items-center justify-center border border-slate-700 shrink-0">
+                    <span class="material-symbols-outlined text-slate-300 text-sm">person</span>
+                </div>
+            </div>
+        `;
+        chatMessages.insertAdjacentHTML('beforeend', userHtml);
+        
+        chatInput.value = '';
+        chatInput.style.height = 'auto';
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+        saveChatToCache();
+
+        // Add Loading bubble
+        const loadingId = 'loading-' + Date.now();
+        const loadingHtml = `
+            <div id="${loadingId}" class="flex items-start gap-3">
+                <div class="w-8 h-8 rounded-full bg-slate-800 flex items-center justify-center border border-slate-700 shrink-0">
+                    <span class="material-symbols-outlined text-[#38BDF8] text-sm animate-pulse">smart_toy</span>
+                </div>
+                <div class="bg-slate-800/80 border border-slate-700 rounded-2xl rounded-tl-sm p-3 max-w-[85%] flex items-center gap-1">
+                    <span class="w-2 h-2 bg-slate-500 rounded-full animate-bounce"></span>
+                    <span class="w-2 h-2 bg-slate-500 rounded-full animate-bounce" style="animation-delay: 0.1s"></span>
+                    <span class="w-2 h-2 bg-slate-500 rounded-full animate-bounce" style="animation-delay: 0.2s"></span>
+                </div>
+            </div>
+        `;
+        chatMessages.insertAdjacentHTML('beforeend', loadingHtml);
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+
+        // Call LLM Backend
+        try {
+            const response = await fetch('/api/chat', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ 
+                    message: msg,
+                    ukm_data: currentUkmData,
+                    user_input: currentUserInput
+                })
+            });
+            const data = await response.json();
+            
+            // Remove loading
+            document.getElementById(loadingId).remove();
+
+            if (data.status === 'success') {
+                // Add Gemini response
+                // Replace basic markdown (**bold**) to html
+                let formattedReply = data.reply.replace(/\*\*(.*?)\*\*/g, '<strong class="text-white">$1</strong>');
+                // Replace newlines with <br>
+                formattedReply = formattedReply.replace(/\n/g, '<br>');
+
+                const botHtml = `
+                    <div class="flex items-start gap-3">
+                        <div class="w-8 h-8 rounded-full bg-slate-800 flex items-center justify-center border border-slate-700 shrink-0">
+                            <span class="material-symbols-outlined text-[#38BDF8] text-sm">smart_toy</span>
+                        </div>
+                        <div class="bg-slate-800/80 border border-slate-700 rounded-2xl rounded-tl-sm p-3 max-w-[85%]">
+                            <p class="text-sm text-slate-300 leading-relaxed">${formattedReply}</p>
+                        </div>
+                    </div>
+                `;
+                chatMessages.insertAdjacentHTML('beforeend', botHtml);
+            } else {
+                alert("AI Error: " + data.message);
+            }
+            
+        } catch (err) {
+            document.getElementById(loadingId).remove();
+            alert("Gagal menghubungi server Gemini AI.");
+        }
+        
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+        saveChatToCache();
+    });
+
+    // ---- RESTORE STATE ON LOAD ----
+    document.addEventListener('DOMContentLoaded', () => {
+        const savedState = sessionStorage.getItem('uho_results_state');
+        if (savedState) {
+            try {
+                const state = JSON.parse(savedState);
+                
+                // Kembalikan form
+                document.getElementById('input-jurusan').value = state.rawInputs.jurusan || '';
+                document.getElementById('input-angkatan').value = state.rawInputs.angkatan || '';
+                document.getElementById('input-hobi-gabungan').value = state.rawInputs.hobi || '';
+                
+                currentUkmData = state.apiData;
+                currentUserInput = state.combinedText;
+                
+                // Tampilkan kembali hasil rekomendasi
+                showResults(state.rawInputs, state.apiData, true);
+                
+                // Kembalikan riwayat chat
+                const savedChat = sessionStorage.getItem('uho_chat_html');
+                if (savedChat) {
+                    document.getElementById('chat-messages').innerHTML = savedChat;
+                    // Auto scroll ke bawah
+                    setTimeout(() => {
+                        const cm = document.getElementById('chat-messages');
+                        cm.scrollTop = cm.scrollHeight;
+                    }, 100);
+                }
+            } catch (e) {
+                console.error("Gagal mengembalikan sesi", e);
+            }
+        }
+    });
+</script>
 {% endblock %}

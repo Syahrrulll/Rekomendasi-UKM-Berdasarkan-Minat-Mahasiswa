@@ -4,10 +4,11 @@ from . import db
 from .models import UkmProfile
 
 def seed_data():
-    # Cek apakah data sudah ada
+    # Hapus data lama agar tergantikan dengan data baru
     if UkmProfile.query.first():
-        print("Data UKM sudah ada di database. Melewati seeding.")
-        return
+        print("Menghapus data UKM lama dari database...")
+        UkmProfile.query.delete()
+        db.session.commit()
 
     basedir = os.path.abspath(os.path.dirname(__file__))
     data_path = os.path.join(basedir, '..', 'data', 'ukm_data.json')
@@ -20,7 +21,8 @@ def seed_data():
             ukm = UkmProfile(
                 ukm_name=item['ukm_name'],
                 category=item['category'],
-                description=item['description']
+                description=item['description'],
+                nlp_profile=item.get('nlp_profile', '')
             )
             db.session.add(ukm)
             

@@ -1,19 +1,30 @@
 {% extends 'base.html' %}
 
-{% block title %}Katalog UKM{% endblock %}
+{% block title %}Katalog Lengkap UKM | UHO AI-Recommend{% endblock %}
 
 {% block content %}
-<div class="catalog-section">
-    <h2 class="text-center mb-4 gradient-text">Katalog Lengkap UKM</h2>
-    
-    <div class="grid grid-3">
+<main class="relative z-10 max-w-[1280px] mx-auto px-6 md:px-12 pt-28 pb-12">
+    <div class="mb-10 text-center">
+        <p class="text-xs font-bold tracking-wider text-slate-500 uppercase mb-1">Daftar Lengkap</p>
+        <h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:28px;font-weight:700;color:#F8FAFC;">
+            Katalog Unit Kegiatan Mahasiswa
+        </h2>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {% for ukm in ukms %}
-        <div class="card glass-effect ukm-card">
-            <h3 class="ukm-title">{{ ukm.ukm_name }}</h3>
-            <span class="category-badge {{ ukm.category|replace(' ', '-')|lower }} mb-2 d-inline-block">{{ ukm.category }}</span>
-            <p class="ukm-desc">{{ ukm.description }}</p>
+        <div class="bg-[#1E293B] border border-slate-800 rounded-xl p-6 flex flex-col justify-between space-y-4 hover:border-slate-700 transition-colors">
+            <div class="space-y-4">
+                <div class="flex justify-between items-start gap-4">
+                    <h4 class="text-slate-100 font-bold text-lg leading-snug">{{ ukm.ukm_name }}</h4>
+                    <span style="padding:4px 12px;border-radius:99px;background:rgba(56,189,248,0.1);font-family:'Plus Jakarta Sans',sans-serif;font-size:10px;font-weight:700;color:#38BDF8;text-transform:uppercase;letter-spacing:0.05em;white-space:nowrap;margin-top:2px;">{{ ukm.category }}</span>
+                </div>
+                <p style="font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;color:#94A3B8;line-height:1.6;">
+                    {{ ukm.description }}
+                </p>
+            </div>
         </div>
         {% endfor %}
     </div>
-</div>
+</main>
 {% endblock %}

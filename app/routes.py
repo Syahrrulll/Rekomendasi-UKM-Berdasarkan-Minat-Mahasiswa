@@ -26,33 +26,24 @@ def ukm_list():
 
 @bp.route('/dashboard')
 def dashboard():
-    return render_template('dashboard.html')
+    from sqlalchemy import func
+    
+    # Menghitung total akses secara real-time dari database log
+    total_akses = RecommendationLog.query.count()
+    
+    # Mengambil UKM paling sering direkomendasikan
+    popular = db.session.query(
+        RecommendationLog.top_recommended_ukm_id, 
+        func.count(RecommendationLog.id).label('count')
+    ).group_by(RecommendationLog.top_recommended_ukm_id).order_by(db.text('count DESC')).first()
+    
+    popular_ukm_name = "Belum Ada Data"
+    if popular and popular.top_recommended_ukm_id:
+        ukm = UkmProfile.query.get(popular.top_recommended_ukm_id)
+        if ukm:
+            popular_ukm_name = ukm.ukm_name
 
-@bp.route('/recommend', methods=['POST'])
-def recommend():
-    interest_text = request.form.get('interest_text', '')
-    if not interest_text:
-        return render_template('index.html', error="Silakan masukkan minat Anda.")
-    
-    recommendations = get_recommendations(interest_text, top_k=3)
-    
-    # Catat log ke database secara anonim (tanpa user_id untuk demo)
-    if recommendations:
-        top_ukm_id = recommendations[0]['id']
-        sim_score = recommendations[0]['similarity_score']
-    else:
-        top_ukm_id = None
-        sim_score = 0.0
-
-    log = RecommendationLog(
-        input_interest=interest_text,
-        top_recommended_ukm_id=top_ukm_id,
-        similarity_score=sim_score
-    )
-    db.session.add(log)
-    db.session.commit()
-    
-    return render_template('result.html', recommendations=recommendations, interest=interest_text)
+    return render_template('dashboard.html', total_akses=total_akses, popular_ukm_name=popular_ukm_name)
 
 # --- API Endpoints ---
 @bp.route('/api/ukm', methods=['GET'])
@@ -76,7 +67,34 @@ def api_recommend():
     interest_text = data['interest_text']
     recommendations = get_recommendations(interest_text, top_k=3)
     
-    return jsonify({
-        'status': 'success',
-        'data': recommendations
-    })
+    # Catat log ke database secara anonim (sama seperti rute lama)
+    if recommendations:
+        top_ukm_id = recommendations[0]['id']
+        sim_score = recommendations[0]['similarity_score']
+        
+        new_log = RecommendationLog(
+            input_interest=interest_text,
+            top_recommended_ukm_id=top_ukm_id,
+            similarity_score=sim_score
+        )
+        db.session.add(new_log)
+        db.session.commit()
+        
+    return jsonify({'status': 'success', 'data': recommendations})
+
+@bp.route('/api/chat', methods=['POST'])
+def api_chat():
+    from .gemini_service import generate_chat_response
+    try:
+        data = request.json
+        user_message = data.get('message', '')
+        ukm_data = data.get('ukm_data', [])
+        user_input = data.get('user_input', '')
+        
+        if not user_message:
+            return jsonify({'status': 'error', 'message': 'Pesan tidak boleh kosong'}), 400
+            
+        result = generate_chat_response(user_message, ukm_data, user_input)
+        return jsonify(result)
+    except Exception as e:
+        return jsonify({'status': 'error', 'message': str(e)}), 500
