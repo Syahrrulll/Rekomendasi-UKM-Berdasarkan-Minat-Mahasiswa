@@ -9,7 +9,12 @@ def create_app():
     
     # Konfigurasi database SQLite
     basedir = os.path.abspath(os.path.dirname(__file__))
-    app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///' + os.path.join(basedir, '..', 'app.db')
+    if os.environ.get('VERCEL') or os.environ.get('VERCEL_ENV'):
+        # Vercel hanya mengizinkan write ke /tmp
+        app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:////tmp/app.db'
+    else:
+        app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///' + os.path.join(basedir, '..', 'app.db')
+        
     app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 
     db.init_app(app)

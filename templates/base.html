@@ -54,25 +54,56 @@
 
 <!-- =================== NAVBAR =================== -->
 <nav class="fixed top-0 left-0 w-full z-40 backdrop-blur-md bg-[#0F172A]/80 hairline-separator">
-    <div class="max-w-[1280px] mx-auto px-6 md:px-12 h-16 flex items-center justify-between">
+    <div class="max-w-[1280px] mx-auto px-4 sm:px-6 md:px-12 h-16 flex items-center justify-between">
         <div class="flex items-center gap-2">
             <a href="/" style="display:flex;align-items:center;gap:8px;text-decoration:none;">
                 <span style="font-family:'Plus Jakarta Sans',sans-serif;font-size:18px;font-weight:800;color:#38BDF8;">UHO</span>
                 <span style="font-size:10px;background:rgba(56,189,248,0.1);color:#38BDF8;font-weight:600;padding:2px 6px;border-radius:4px;font-family:'Plus Jakarta Sans',sans-serif;">AI-Recommend</span>
             </a>
         </div>
+        <!-- Desktop Nav -->
         <div class="absolute left-1/2 -translate-x-1/2 hidden md:flex gap-8">
             <a href="/" class="text-[13px] font-bold text-slate-400 hover:text-[#38BDF8] transition-colors uppercase tracking-wider">Beranda</a>
             <a href="/ukm" class="text-[13px] font-bold text-slate-400 hover:text-[#38BDF8] transition-colors uppercase tracking-wider">Katalog UKM</a>
             <a href="/dashboard" class="text-[13px] font-bold text-slate-400 hover:text-[#38BDF8] transition-colors uppercase tracking-wider">Dashboard</a>
         </div>
-        <div class="flex md:hidden">
-            <a class="hairline-btn px-4 py-1.5 rounded-md text-xs font-semibold tracking-wide text-slate-300 uppercase no-underline" href="/ukm">
-                Daftar UKM
-            </a>
+        <!-- Mobile: Hamburger -->
+        <button id="mob-menu-btn" class="flex md:hidden items-center justify-center w-10 h-10 rounded-lg border border-slate-700 text-slate-400" aria-label="Menu">
+            <svg id="mob-icon-open" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" /></svg>
+            <svg id="mob-icon-close" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+        </button>
+    </div>
+    <!-- Mobile Dropdown Menu -->
+    <div id="mob-menu" class="hidden md:hidden bg-[#0F172A]/95 backdrop-blur-md border-t border-slate-800">
+        <div class="flex flex-col py-2">
+            <a href="/" class="px-6 py-3 text-sm font-bold text-slate-300 hover:text-[#38BDF8] hover:bg-slate-800/50 transition-colors uppercase tracking-wider">Beranda</a>
+            <a href="/ukm" class="px-6 py-3 text-sm font-bold text-slate-300 hover:text-[#38BDF8] hover:bg-slate-800/50 transition-colors uppercase tracking-wider">Katalog UKM</a>
+            <a href="/dashboard" class="px-6 py-3 text-sm font-bold text-slate-300 hover:text-[#38BDF8] hover:bg-slate-800/50 transition-colors uppercase tracking-wider">Dashboard</a>
         </div>
     </div>
 </nav>
+<script>
+    (function(){
+        var btn = document.getElementById('mob-menu-btn');
+        var menu = document.getElementById('mob-menu');
+        var iconOpen = document.getElementById('mob-icon-open');
+        var iconClose = document.getElementById('mob-icon-close');
+        if(btn) btn.addEventListener('click', function(){
+            var isOpen = !menu.classList.contains('hidden');
+            menu.classList.toggle('hidden', isOpen);
+            iconOpen.classList.toggle('hidden', !isOpen);
+            iconClose.classList.toggle('hidden', isOpen);
+        });
+        // Close on outside click
+        document.addEventListener('click', function(e){
+            if(btn && menu && !btn.contains(e.target) && !menu.contains(e.target)){
+                menu.classList.add('hidden');
+                iconOpen.classList.remove('hidden');
+                iconClose.classList.add('hidden');
+            }
+        });
+    })();
+</script>
 
 {% block content %}{% endblock %}
 

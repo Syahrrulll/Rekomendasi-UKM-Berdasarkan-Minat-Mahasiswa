@@ -1,0 +1,190 @@
+{
+    "1": {
+        "ukm_name": "UKM Kewirausahaan",
+        "keywords": [
+            "wirausaha", "bisnis", "usaha", "dagang", "jualan", "jual", "beli",
+            "entrepreneur", "startup", "toko", "produk", "marketing", "pemasaran",
+            "modal", "investasi", "profit", "keuntungan", "dagangan", "umkm",
+            "kreativitas bisnis", "peluang usaha", "inovasi", "brand", "kewirausahaan",
+            "ekonomi", "finansial", "uang", "penghasilan", "income", "komersial"
+        ],
+        "description": "UKM Kewirausahaan adalah wadah bagi mahasiswa yang memiliki jiwa bisnis dan wirausaha. Membimbing mahasiswa untuk memulai, mengelola, dan mengembangkan usaha serta startup. Cocok untuk yang suka berdagang, berjualan, kreativitas bisnis, pemasaran, dan pengembangan produk."
+    },
+    "2": {
+        "ukm_name": "UKM Bahasa Asing",
+        "keywords": [
+            "bahasa", "asing", "inggris", "english", "korea", "korean", "jepang",
+            "japanese", "mandarin", "chinese", "arab", "arabic", "prancis", "french",
+            "jerman", "german", "spanyol", "spanish", "linguistik", "kosakata",
+            "grammar", "tata bahasa", "speaking", "listening", "reading", "writing",
+            "toefl", "ielts", "bilingual", "multilingual", "komunikasi lintas budaya",
+            "belajar bahasa", "kursus bahasa", "debat bahasa", "foreign language",
+            "bahasa asing", "conversation", "vocabulary", "fluent", "lancar"
+        ],
+        "description": "UKM Bahasa Asing adalah komunitas belajar dan berlatih bahasa asing bersama. Cocok untuk mahasiswa yang ingin meningkatkan kemampuan bahasa Inggris, Korea, Jepang, Mandarin, Arab, dan bahasa asing lainnya. Menyelenggarakan kelas percakapan, debat, dan pertukaran budaya."
+    },
+    "3": {
+        "ukm_name": "UKM Penalaran",
+        "keywords": [
+            "penalaran", "riset", "penelitian", "karya ilmiah", "pkm", "lomba",
+            "kompetisi akademik", "olimpiade", "debat", "ilmiah", "sains", "science",
+            "analisis", "berpikir kritis", "critical thinking", "jurnal", "publikasi",
+            "eksperimen", "laboratorium", "hipotesis", "metodologi", "statistik",
+            "data science", "akademik", "prestasi", "paper", "skripsi", "thesis",
+            "seminar", "konferensi", "inovasi ilmiah", "essay", "karya tulis"
+        ],
+        "description": "UKM Penalaran adalah wadah mahasiswa yang gemar riset, karya ilmiah, dan kompetisi akademik. Membimbing mahasiswa dalam penelitian, penulisan ilmiah, PKM, olimpiade sains, dan lomba akademik. Cocok untuk yang suka berpikir kritis, analitis, dan ilmiah."
+    },
+    "4": {
+        "ukm_name": "UKM KSR PMI",
+        "keywords": [
+            "pmi", "ksr", "relawan", "donor darah", "kesehatan", "medis", "p3k",
+            "pertolongan pertama", "kemanusiaan", "sosial", "bantu", "menolong",
+            "ambulans", "bencana", "kecelakaan", "humanitarian", "volunteer kesehatan",
+            "palang merah", "red cross", "kesehatan masyarakat", "perawatan",
+            "first aid", "tanggap darurat", "kesigapan", "bakti sosial", "baksos"
+        ],
+        "description": "UKM KSR PMI adalah unit relawan Palang Merah Indonesia di kampus. Bergerak di bidang kesehatan, donor darah, pertolongan pertama, dan kemanusiaan. Cocok untuk mahasiswa yang peduli sosial, suka menolong, ingin belajar P3K, dan siap berpartisipasi dalam kegiatan kemanusiaan."
+    },
+    "5": {
+        "ukm_name": "UKM Seni",
+        "keywords": [
+            "seni", "tari", "menari", "dance", "nyanyi", "menyanyi", "musik",
+            "musik", "melukis", "lukis", "gambar", "menggambar", "drawing", "painting",
+            "sketsa", "desain", "kriya", "kerajinan tangan", "handcraft", "teater",
+            "drama", "akting", "seni rupa", "seni pertunjukan", "pameran", "gallery",
+            "kreativitas", "estetika", "fotografi seni", "budaya", "tradisional",
+            "modern", "kolase", "animasi", "kaligafi", "patung", "scuplture",
+            "menjahit", "merajut", "batik", "fashion", "modeling", "perform"
+        ],
+        "description": "UKM Seni adalah rumah bagi mahasiswa berjiwa seni dan kreatif. Meliputi berbagai bidang seperti tari, musik, nyanyi, melukis, menggambar, kerajinan tangan, teater, dan seni pertunjukan. Cocok untuk yang memiliki hobi dan bakat di bidang seni budaya."
+    },
+    "6": {
+        "ukm_name": "UKM Selam",
+        "keywords": [
+            "selam", "diving", "scuba", "snorkeling", "laut", "bawah laut", "coral",
+            "terumbu karang", "ikan", "menyelam", "aquatic", "underwater", "berenang",
+            "swim", "kolam renang", "pantai", "laut dalam", "freediving", "ocean",
+            "air", "akuatik", "marine", "bahari", "perairan", "alat selam", "oksigen",
+            "eksplorasi laut", "pelestarian laut"
+        ],
+        "description": "UKM Selam adalah unit kegiatan mahasiswa di bidang olahraga selam dan eksplorasi bawah laut. Melatih teknik menyelam, snorkeling, dan apresiasi ekosistem laut. Cocok untuk pecinta laut, berenang, olahraga air, dan eksplorasi alam bawah laut."
+    },
+    "7": {
+        "ukm_name": "UKM SAR",
+        "keywords": [
+            "sar", "search and rescue", "penyelamatan", "rescue", "evakuasi",
+            "bencana", "disaster", "tanggap bencana", "pemadam", "mountaineering",
+            "rappeling", "tali temali", "navigasi", "survival", "bertahan hidup",
+            "emergency", "darurat", "pertolongan", "tim penyelamat", "komunitas sar",
+            "pemandu", "ekspedisi", "petualangan ekstrem", "adrenalin"
+        ],
+        "description": "UKM SAR (Search and Rescue) melatih mahasiswa dalam teknik penyelamatan, evakuasi bencana, dan pertolongan darurat. Cocok untuk mahasiswa yang berjiwa petualang, siap membantu di kondisi darurat, dan tertarik pada misi penyelamatan dan kemanusiaan."
+    },
+    "8": {
+        "ukm_name": "UKM Pramuka",
+        "keywords": [
+            "pramuka", "scout", "kemah", "camping", "alam", "outdoor", "tali temali",
+            "navigasi", "kompas", "peta", "orienteering", "penggalang", "penegak",
+            "pandega", "saka", "bakti", "kepramukaan", "jamboree", "dianpinru",
+            "upacara", "disiplin", "patriotisme", "kemandirian", "survival skills",
+            "baris berbaris", "persami", "organisasi kepemudaan", "leadership pramuka"
+        ],
+        "description": "UKM Pramuka melatih karakter, kepemimpinan, dan keterampilan alam bebas mahasiswa. Kegiatan meliputi kemah, hiking, tali temali, navigasi, dan pengabdian masyarakat. Cocok untuk mahasiswa yang disiplin, suka alam terbuka, dan berjiwa kepemimpinan."
+    },
+    "9": {
+        "ukm_name": "UKM Pencak Silat UHO",
+        "keywords": [
+            "pencak silat", "silat", "bela diri", "martial arts", "karate", "taekwondo",
+            "judo", "kungfu", "boxing", "tinju", "mma", "self defense", "pertarungan",
+            "latihan fisik", "kekuatan", "olahraga bela diri", "jurus", "tendangan",
+            "pukulan", "kuda kuda", "pertandingan silat", "kejuaraan bela diri",
+            "fisik kuat", "beladiri tradisional", "badan sehat", "disiplin"
+        ],
+        "description": "UKM Pencak Silat UHO melatih mahasiswa dalam seni bela diri pencak silat sebagai warisan budaya Indonesia. Cocok untuk mahasiswa yang menyukai olahraga bela diri, ingin melatih fisik dan mental, serta berminat dalam kejuaraan bela diri."
+    },
+    "10": {
+        "ukm_name": "UKM Ketahanan Nasional",
+        "keywords": [
+            "ketahanan nasional", "bela negara", "nasionalisme", "patriotisme",
+            "militer", "pertahanan", "keamanan", "wawasan kebangsaan", "pancasila",
+            "bhinneka", "nkri", "kedaulatan", "pertahanan sipil", "resimen mahasiswa",
+            "menwa", "semi militer", "kedisiplinan militer", "latsar", "paskibra",
+            "baris berbaris", "kebangsaan", "cinta tanah air"
+        ],
+        "description": "UKM Ketahanan Nasional membangun rasa cinta tanah air, nasionalisme, dan wawasan kebangsaan mahasiswa. Kegiatan meliputi bela negara, latihan kedisiplinan, dan pengembangan wawasan kebangsaan. Cocok untuk mahasiswa berjiwa patriotik dan nasionalis."
+    },
+    "11": {
+        "ukm_name": "UKM Mahacala",
+        "keywords": [
+            "mahacala", "pecinta alam", "mountaineering", "pendakian", "mendaki",
+            "gunung", "hiking", "backpacking", "trekking", "alam bebas", "outdoor",
+            "hutan", "rimba", "eksplorasi alam", "petualangan", "camping", "kemah",
+            "lintas alam", "alam pegunungan", "flora fauna", "konservasi alam",
+            "lingkungan hidup", "ekologi", "naturalis", "muncak", "summit"
+        ],
+        "description": "UKM Mahacala adalah unit pecinta alam yang berfokus pada pendakian gunung, mountaineering, dan eksplorasi alam bebas. Cocok untuk mahasiswa yang suka petualangan, mendaki, hiking, dan menjelajahi alam."
+    },
+    "12": {
+        "ukm_name": "UKM Langkoe Diving Club (LDC)",
+        "keywords": [
+            "diving", "selam", "ldc", "langkoe", "scuba", "bawah laut", "laut",
+            "snorkeling", "terumbu karang", "ikan", "underwater", "berenang", "pantai",
+            "menyelam", "ocean", "perairan", "akuatik", "freediving", "club selam",
+            "eksplorasi laut", "marine", "bahari", "konservasi laut", "ekowisata bahari"
+        ],
+        "description": "UKM Langkoe Diving Club (LDC) adalah klub selam mahasiswa yang aktif dalam olahraga menyelam dan eksplorasi dunia bawah laut. Cocok untuk pecinta laut, olahraga air, snorkeling, dan yang ingin belajar diving secara profesional."
+    },
+    "13": {
+        "ukm_name": "UKM Marching Band",
+        "keywords": [
+            "marching band", "marchingband", "drumband", "drum", "alat musik",
+            "tiup", "terompet", "trompet", "klarinet", "flute", "perkusi",
+            "musik", "nada", "irama", "berbaris", "parade", "penampilan",
+            "konser", "formasi", "koreografi musik", "band", "ensemble",
+            "orkestra", "harmonisasi", "seni musik", "atraksi musik"
+        ],
+        "description": "UKM Marching Band merupakan unit kesenian yang memadukan musik dan baris berbaris. Anggota berlatih memainkan berbagai alat musik tiup dan perkusi sambil membentuk formasi yang artistik. Cocok untuk mahasiswa yang suka musik, penampilan panggung, dan kerja tim."
+    },
+    "14": {
+        "ukm_name": "UKM Jurnalistik",
+        "keywords": [
+            "jurnalistik", "jurnalisme", "wartawan", "reporter", "berita", "news",
+            "media", "liputan", "wawancara", "penulisan", "menulis", "artikel",
+            "editorial", "editor", "redaksi", "majalah", "tabloid", "koran",
+            "broadcast", "radio", "tv", "podcast", "konten", "content creator",
+            "investigasi", "dokumenter", "foto jurnalistik", "citizen journalist",
+            "komunikasi massa", "media sosial", "blog", "vlog", "copywriting"
+        ],
+        "description": "UKM Jurnalistik melatih mahasiswa dalam dunia jurnalisme, penulisan berita, liputan, dan media. Cocok untuk mahasiswa yang suka menulis, meliput berita, membuat konten, dan tertarik pada dunia media massa dan jurnalisme."
+    },
+    "15": {
+        "ukm_name": "UKM Fotografi",
+        "keywords": [
+            "foto", "fotografi", "photography", "kamera", "camera", "foto", "gambar",
+            "portrait", "landscape", "editing foto", "lightroom", "photoshop",
+            "visual", "estetika", "komposisi foto", "angle", "lighting", "studio",
+            "video", "videografi", "videography", "cinematografi", "film", "short film",
+            "dokumentasi", "editing video", "premiere", "after effects", "youtube",
+            "instagram", "konten visual", "drone", "aerial", "visual storytelling",
+            "dokumenter foto", "foto produk", "foto model", "street photography",
+            "wildlife photography", "snapshot", "moment", "capture"
+        ],
+        "description": "UKM Fotografi adalah komunitas mahasiswa pecinta fotografi dan videografi. Berlatih teknik pengambilan foto, komposisi, pencahayaan, dan editing. Cocok untuk yang suka memotret, membuat video, dokumentasi, dan konten visual kreatif."
+    },
+    "16": {
+        "ukm_name": "UKM Google Developer Student Clubs",
+        "keywords": [
+            "gdsc", "google", "developer", "coding", "koding", "ngoding", "programming",
+            "pemrograman", "teknologi", "tech", "software", "aplikasi", "app",
+            "website", "web development", "mobile app", "android", "ios", "flutter",
+            "python", "javascript", "java", "kotlin", "machine learning", "ai",
+            "artificial intelligence", "data science", "cloud computing", "google cloud",
+            "firebase", "api", "database", "backend", "frontend", "fullstack",
+            "hackathon", "startup tech", "software engineer", "it", "komputer",
+            "ilmu komputer", "informatika", "teknik informatika", "sistem informasi",
+            "algoritma", "struktur data", "cybersecurity", "devops", "open source"
+        ],
+        "description": "UKM Google Developer Student Clubs (GDSC) adalah komunitas developer mahasiswa yang didukung Google. Fokus pada pengembangan teknologi, coding, machine learning, cloud, dan inovasi digital. Cocok untuk mahasiswa yang suka pemrograman, teknologi, dan pengembangan aplikasi."
+    }
+}
