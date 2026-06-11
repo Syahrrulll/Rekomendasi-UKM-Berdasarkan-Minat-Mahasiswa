@@ -7,16 +7,33 @@
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Courier+Prime&display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<!-- Particles.js -->
+<script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
 <style>
-    body {
+    html, body {
         background-color: #0F172A;
         color: #F8FAFC;
         overflow-x: hidden;
+        width: 100%;
         font-family: 'Plus Jakarta Sans', sans-serif;
     }
 
-    .glow-tl { position:absolute; top:-10%; left:-10%; width:50%; height:50%; background:radial-gradient(circle,rgba(56,189,248,0.06) 0%,rgba(56,189,248,0) 70%); filter:blur(80px); z-index:0; }
-    .glow-br { position:absolute; bottom:-10%; right:-10%; width:50%; height:50%; background:radial-gradient(circle,rgba(129,140,248,0.05) 0%,rgba(129,140,248,0) 70%); filter:blur(80px); z-index:0; }
+    .glow-tl { position:absolute; top:-10%; left:-10%; width:50%; height:50%; background:radial-gradient(circle,rgba(56,189,248,0.08) 0%,rgba(56,189,248,0) 70%); filter:blur(80px); z-index:0; pointer-events:none; }
+    .glow-br { position:absolute; bottom:-10%; right:-10%; width:50%; height:50%; background:radial-gradient(circle,rgba(129,140,248,0.06) 0%,rgba(129,140,248,0) 70%); filter:blur(80px); z-index:0; pointer-events:none; }
+    #particles-js { position:fixed; top:0; left:0; width:100vw; height:100vh; z-index:1; pointer-events:none; }
+    
+    @keyframes floating {
+        0% { transform: translateY(0px); }
+        50% { transform: translateY(-10px); }
+        100% { transform: translateY(0px); }
+    }
+    .animate-floating { animation: floating 6s ease-in-out infinite; }
+    
+    @keyframes pulse-glow {
+        0%, 100% { box-shadow: 0 0 15px rgba(56,189,248,0.3); }
+        50% { box-shadow: 0 0 30px rgba(56,189,248,0.7); }
+    }
+    .animate-pulse-glow { animation: pulse-glow 3s infinite; }
 
     .hairline-btn {
         background: transparent;
@@ -49,6 +66,7 @@
 {% block extra_head %}{% endblock %}
 </head>
 <body class="relative min-h-screen">
+<div id="particles-js"></div>
 <div class="glow-tl"></div>
 <div class="glow-br"></div>
 
@@ -116,6 +134,27 @@
             g.style.transform = `translate(${moveX * f}px, ${moveY * f}px)`;
         });
     });
+
+    // Initialize Particles JS
+    if (window.particlesJS) {
+        particlesJS('particles-js', {
+            "particles": {
+                "number": { "value": 40, "density": { "enable": true, "value_area": 800 } },
+                "color": { "value": "#38BDF8" },
+                "shape": { "type": "circle" },
+                "opacity": { "value": 0.3, "random": true },
+                "size": { "value": 3, "random": true },
+                "line_linked": { "enable": true, "distance": 150, "color": "#818CF8", "opacity": 0.2, "width": 1 },
+                "move": { "enable": true, "speed": 1, "direction": "none", "random": true, "straight": false, "out_mode": "out", "bounce": false }
+            },
+            "interactivity": {
+                "detect_on": "canvas",
+                "events": { "onhover": { "enable": true, "mode": "grab" }, "onclick": { "enable": true, "mode": "push" }, "resize": true },
+                "modes": { "grab": { "distance": 140, "line_linked": { "opacity": 0.5 } }, "push": { "particles_nb": 3 } }
+            },
+            "retina_detect": true
+        });
+    }
 </script>
 {% block scripts %}{% endblock %}
 </body>
